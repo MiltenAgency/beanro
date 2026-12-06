@@ -1,83 +1,69 @@
-/** Site-wide chrome: announcement bar, nav, ticker, footer, closing CTA. */
+/** Site-wide chrome: nav, footer, closing call to action. */
 
 export const site = {
   name: "Komorebi",
-  title: "Komorebi Teahouse — Artisan Japanese Tea & Ceremonial Matcha",
+  title: "Komorebi Teahouse | Ceremonial matcha from Uji",
   description:
-    "An artisan Japanese tea lounge and ceremonial matcha sanctuary showcasing first-harvest Uji tencha, traditional bamboo chasen whisking, and tranquil tatami tea pavilions.",
-  logo: "/assets/img/komorebi-logo.svg",
-  bean: "/assets/img/tea-leaf.svg",
-};
-
-export const announcement = {
-  text: "First-harvest spring Uji tencha has arrived at all tea sanctuaries —",
-  linkLabel: "Explore The Tea Menu",
-  linkHref: "/menu",
+    "A matcha teahouse in Kyoto, Venice and SoHo. First-harvest Uji tencha, stone-ground and whisked to order.",
 };
 
 export const nav = {
   links: [
-    { label: "About", href: "/about" },
-    { label: "Tea Journal", href: "/blog" },
     { label: "Menu", href: "/menu" },
+    { label: "About", href: "/about" },
+    { label: "Visit", href: "/location" },
+    { label: "Journal", href: "/blog" },
   ],
-  cta: { label: "Reserve Table", href: "/reservation" },
-};
-
-export const ticker = {
-  words: [
-    "Ceremonial Matcha",
-    "Hand-Whisked Daily",
-    "First-Harvest Uji",
-    "Slow-Drip Gyokuro",
-    "Tranquil Stillness",
-  ],
+  cta: { label: "Reserve a table", href: "/reservation" },
 };
 
 export const closingCta = {
-  lines: ["Find Stillness In", "Every Whisked Bowl"],
-  body: "Every day deserves a quiet pause — an invitation to slow down, breathe, and experience ceremonial Japanese tea prepared with profound mindfulness.",
-  cta: { label: "Reserve A Tatami Table", href: "/reservation" },
-  leftImage: {
-    src: "/assets/img/matcha/hero-iced-matcha.jpg",
-    alt: "Chilled iced ceremonial matcha latte with organic cream",
-  },
-  rightImage: {
-    src: "/assets/img/matcha/koicha-bowl.jpg",
-    alt: "Handcrafted ceremonial matcha chawan bowl",
+  heading: ["Sit for one bowl.", "Stay for the afternoon."],
+  body: "Tatami tables and counter seats at all three teahouses. Walk-ins welcome; reservations keep a seat for you.",
+  cta: { label: "Reserve a table", href: "/reservation" },
+  secondary: { label: "Find a teahouse", href: "/location" },
+  image: {
+    src: "/assets/img/site/cta-matcha-bowl.webp",
+    alt: "Pale blue chawan of freshly whisked matcha, seen from above",
+    width: 593,
+    height: 539,
   },
 };
 
-/** Oversized wordmark that closes the page. */
-export const footerMark = "/assets/img/komorebi-footer-mark.svg";
-
 export const footer = {
-  tagline: "Honoring the tranquil ritual of Japanese tea in every bowl",
-  logoAlt: "Komorebi Teahouse",
-  columns: {
-    pages: [
-      { label: "About", href: "/about" },
-      { label: "Tea Journal", href: "/blog" },
-      { label: "Menu", href: "/menu" },
-      { label: "Sanctuaries", href: "/location" },
-      { label: "Reservation", href: "/reservation" },
-      { label: "404", href: "/404" },
-    ],
-    contact: {
-      heading: "Sanctuary Inquiries",
-      email: "sanctuary@komorebitea.com",
-      phone: "+1 (310) 844-9271",
-      placeName: "Komorebi Kyoto Sanctuary",
-      address: ["82 Yasaka-dori, Higashiyama-ku", "Kyoto 605-0862", "Japan"],
+  blurb: "Ceremonial matcha from Uji, whisked to order in Kyoto, Venice and SoHo.",
+  columns: [
+    {
+      heading: "Teahouse",
+      links: [
+        { label: "Menu", href: "/menu" },
+        { label: "About", href: "/about" },
+        { label: "Journal", href: "/blog" },
+        { label: "Reserve a table", href: "/reservation" },
+      ],
     },
-    social: [
-      { label: "Instagram", href: "https://instagram.com" },
-      { label: "Substack", href: "https://substack.com" },
-      { label: "Twitter", href: "https://twitter.com" },
-      { label: "Pinterest", href: "https://pinterest.com" },
-    ],
+    {
+      heading: "Visit",
+      links: [
+        { label: "Kyoto, Higashiyama", href: "/location" },
+        { label: "Venice, Los Angeles", href: "/location" },
+        { label: "SoHo, New York", href: "/location" },
+      ],
+    },
+    {
+      heading: "Follow",
+      links: [
+        { label: "Instagram", href: "https://instagram.com" },
+        { label: "Substack", href: "https://substack.com" },
+        { label: "Pinterest", href: "https://pinterest.com" },
+      ],
+    },
+  ],
+  contact: {
+    email: "hello@komorebitea.com",
+    phone: "+1 (310) 844-9271",
   },
-  copyright: "© 2026 Komorebi Teahouse. All rights reserved.",
-  privacy: { label: "Privacy Policy", href: "/legal-page/privacy-policy" },
-  backToTop: "Return to Top",
+  copyright: "© 2026 Komorebi Teahouse",
+  privacy: { label: "Privacy policy", href: "/legal-page/privacy-policy" },
+  backToTop: "Back to top",
 };

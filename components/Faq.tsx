@@ -1,73 +1,66 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 import { faqSection } from "@/lib/content/shared";
-import { spring } from "@/lib/motion";
-import { SectionHeading } from "@/components/SectionHeading";
-import { Reveal } from "@/components/motions/Reveal";
 
 export function Faq() {
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState<number>(0);
   const reduced = useReducedMotion();
+  const uid = useId();
 
   return (
-    <section className="grid-lines bg-page py-20 lg:py-28">
-      <div className="mx-auto max-w-[1440px] px-6 lg:px-[60px]">
-        <SectionHeading lines={faqSection.lines} blurb={faqSection.blurb} />
+    <section aria-labelledby={`${uid}-title`} className="shell py-20 lg:py-28">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div>
+          <h2 id={`${uid}-title`} className="t-h2 uppercase">
+            {faqSection.heading}
+          </h2>
+          <p className="t-lede mt-5 max-w-sm text-stone">{faqSection.body}</p>
+        </div>
 
-        <ul className="mt-12 flex flex-col gap-7">
+        <ul>
           {faqSection.items.map((item, i) => {
             const expanded = open === i;
             return (
-              <Reveal key={item.question} as="li" distance={100} delay={i * 0.04}>
-                {/* Padding lives on the card so an open panel keeps the original's
-                    40 / 25 / 40 rhythm instead of stacking two paddings. */}
-                <div className="rounded-[32px] bg-cream p-10">
+              <li key={item.question} className="border-t border-ink/10 last:border-b">
+                <h3>
                   <button
                     type="button"
+                    id={`${uid}-q-${i}`}
                     aria-expanded={expanded}
+                    aria-controls={`${uid}-a-${i}`}
                     onClick={() => setOpen(expanded ? -1 : i)}
-                    className="flex w-full items-center justify-between gap-6 text-left"
+                    className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-semibold tracking-[-0.015em] sm:text-xl"
                   >
-                    <h4 className="t-title text-[24px] leading-[35.2px] text-brown uppercase sm:text-[32px]">
-                      {item.question}
-                    </h4>
-                    <motion.span
-                      animate={{ rotate: expanded ? 180 : 0 }}
-                      transition={reduced ? { duration: 0 } : spring}
-                      className="shrink-0 text-orange"
-                    >
-                      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden>
-                        <path
-                          d="M11 4v14M5 12l6 6 6-6"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </motion.span>
+                    {item.question}
+                    <span aria-hidden className="relative h-4 w-4 shrink-0">
+                      <span className="absolute top-1/2 left-0 h-[1.5px] w-4 -translate-y-1/2 bg-ink" />
+                      <span
+                        className="absolute top-1/2 left-0 h-[1.5px] w-4 -translate-y-1/2 bg-ink transition-transform duration-300"
+                        style={{ transform: `translateY(-50%) rotate(${expanded ? 0 : 90}deg)` }}
+                      />
+                    </span>
                   </button>
-
-                  <AnimatePresence initial={false}>
-                    {expanded && (
-                      <motion.div
-                        initial={reduced ? false : { height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={reduced ? undefined : { height: 0, opacity: 0 }}
-                        transition={spring}
-                        className="overflow-hidden"
-                      >
-                        <p className="mt-[25px] max-w-[602px] font-body text-[16px] leading-[27px] text-rust">
-                          {item.answer}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </Reveal>
+                </h3>
+                <AnimatePresence initial={false}>
+                  {expanded && (
+                    <motion.div
+                      id={`${uid}-a-${i}`}
+                      role="region"
+                      aria-labelledby={`${uid}-q-${i}`}
+                      initial={reduced ? false : { height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={reduced ? undefined : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <p className="t-body max-w-[38rem] pb-7 text-stone">{item.answer}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </li>
             );
           })}
         </ul>

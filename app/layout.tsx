@@ -1,27 +1,40 @@
 import type { Metadata } from "next";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
 import { site } from "@/lib/content/site";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { LenisProvider } from "@/components/LenisProvider";
-import { StaggeredColumnsPreloader } from "@/components/StaggeredColumnsPreloader";
 import { AgentationProvider } from "@/components/AgentationProvider";
 
+const grotesk = Archivo({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  variable: "--font-grotesk",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: { default: site.title, template: `%s — ${site.name}` },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg", apple: "/favicon.svg" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-page text-brown antialiased">
+    <html lang="en" className={grotesk.variable}>
+      <body className="min-h-screen bg-paper text-ink antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+        >
+          Skip to content
+        </a>
         <LenisProvider />
-        <StaggeredColumnsPreloader />
         <Navbar />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
         <AgentationProvider />
       </body>

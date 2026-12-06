@@ -1,126 +1,74 @@
-import Image from "next/image";
 import Link from "next/link";
 
-import { footer, site } from "@/lib/content/site";
-import { Ticker } from "@/components/Ticker";
+import { footer } from "@/lib/content/site";
+import { Wordmark } from "@/components/Logo";
 import { BackToTop } from "@/components/BackToTop";
 
 export function Footer() {
-  const { columns } = footer;
-
   return (
-    <footer>
-      <Ticker />
-
-      <div className="bg-brown text-cream">
-        <div className="mx-auto max-w-[1440px] px-6 py-16 lg:px-[60px] lg:py-20">
-          <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-            <Link href="/">
-              <Image
-                src="/komorebi-white.svg"
-                alt={site.name}
-                width={250}
-                height={40}
-                className="h-9 w-auto"
-              />
-            </Link>
-            <h4 className="t-title max-w-[380px] text-[32px] leading-[35.2px] tracking-[-1px] lg:text-right">
-              {footer.tagline}
-            </h4>
-          </div>
-
-          <div className="mt-16 grid gap-12 sm:grid-cols-3">
-            <ul className="flex flex-col gap-4">
-              {columns.pages.map((page) => (
-                <li key={page.label}>
-                  <Link
-                    href={page.href}
-                    className="t-title text-[32px] leading-[35.2px] tracking-[-1px] uppercase transition-colors hover:text-orange"
-                  >
-                    {page.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div className="flex flex-col items-start gap-2 sm:items-center sm:text-center">
-              <h4 className="t-title text-[24px] leading-none tracking-[-1px] uppercase">
-                {columns.contact.heading}
-              </h4>
-              <a
-                href={`mailto:${columns.contact.email}`}
-                className="font-body text-[18px] leading-[27px] text-sand transition-colors hover:text-orange"
-              >
-                {columns.contact.email}
-              </a>
-              <a
-                href={`tel:${columns.contact.phone.replace(/\s/g, "")}`}
-                className="font-body text-[18px] leading-[27px] text-sand transition-colors hover:text-orange"
-              >
-                {columns.contact.phone}
-              </a>
-              <h4 className="t-title mt-6 text-[24px] leading-none tracking-[-1px] uppercase">
-                {columns.contact.placeName}
-              </h4>
-              <address className="font-body text-[18px] leading-[27px] text-sand not-italic">
-                {columns.contact.address.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-              </address>
+    <footer className="px-3 pb-3 sm:px-5 sm:pb-5">
+      <div className="overflow-hidden rounded-[28px] bg-shade-deep text-paper">
+        <div className="shell pt-16 pb-10 lg:pt-20">
+          <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
+            <div className="max-w-sm">
+              <Link href="/" aria-label="Komorebi home" className="inline-block rounded-full">
+                <Wordmark />
+              </Link>
+              <p className="t-body mt-5 text-paper/65">{footer.blurb}</p>
+              <div className="mt-8 flex flex-col gap-1 text-[0.9375rem]">
+                <a href={`mailto:${footer.contact.email}`} className="w-fit text-paper/90 hover:text-froth">
+                  {footer.contact.email}
+                </a>
+                <a href={`tel:${footer.contact.phone.replace(/[^\d+]/g, "")}`} className="w-fit text-paper/90 hover:text-froth">
+                  {footer.contact.phone}
+                </a>
+              </div>
             </div>
 
-            <ul className="flex flex-col gap-4 sm:items-end sm:text-right">
-              {columns.social.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="t-title text-[32px] leading-[35.2px] tracking-[-1px] uppercase transition-colors hover:text-orange"
-                  >
-                    {item.label}
-                  </a>
-                </li>
+            <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+              {footer.columns.map((col) => (
+                <div key={col.heading}>
+                  <h2 className="t-small font-medium text-paper/50">{col.heading}</h2>
+                  <ul className="mt-4 flex flex-col gap-2.5">
+                    {col.links.map((link) => {
+                      const external = /^https?:/.test(link.href);
+                      return (
+                        <li key={link.label}>
+                          {external ? (
+                            <a href={link.href} target="_blank" rel="noreferrer" className="text-[0.9375rem] text-paper/90 hover:text-froth">
+                              {link.label}
+                            </a>
+                          ) : (
+                            <Link href={link.href} className="text-[0.9375rem] text-paper/90 hover:text-froth">
+                              {link.label}
+                            </Link>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
 
-          <div className="mt-24 flex flex-col gap-4 font-body text-[16px] text-sand sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-16 flex flex-col gap-3 border-t border-paper/10 pt-6 t-small text-paper/50 sm:flex-row sm:items-center sm:justify-between">
             <p>{footer.copyright}</p>
-            <Link href={footer.privacy.href} className="transition-colors hover:text-orange">
-              {footer.privacy.label}
-            </Link>
-            <BackToTop label={footer.backToTop} />
+            <div className="flex gap-6">
+              <Link href={footer.privacy.href} className="hover:text-paper">
+                {footer.privacy.label}
+              </Link>
+              <BackToTop label={footer.backToTop} />
+            </div>
           </div>
         </div>
 
-        {/* Oversized brand wordmark */}
-        <div className="mx-auto max-w-[1440px] px-6 pb-6 pt-10 sm:pb-8 sm:pt-14 lg:px-[60px] lg:pb-12 lg:pt-16">
-          <svg
-            viewBox="0 0 2800 340"
-            className="h-auto w-full select-none"
-            aria-label={footer.logoAlt}
-            role="img"
-          >
-            <text
-              x="50%"
-              y="240"
-              textAnchor="middle"
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "270px",
-                fontWeight: 700,
-                letterSpacing: "0.04em",
-                fill: "#FFFFFF",
-                opacity: 0.7,
-              }}
-            >
-              KOMOREBI TEAHOUSE
-            </text>
-          </svg>
-        </div>
+        <p
+          aria-hidden
+          className="pointer-events-none -mb-[0.22em] select-none px-2 text-center text-[22vw] leading-[0.8] font-semibold tracking-[-0.07em] text-paper/[0.06]"
+        >
+          komorebi
+        </p>
       </div>
     </footer>
   );

@@ -1,54 +1,52 @@
-"use client";
-
 import Link from "next/link";
 import clsx from "clsx";
 
-interface PillButtonProps {
+type Tone = "ink" | "paper" | "froth" | "ghost" | "ghost-light";
+
+const tones: Record<Tone, string> = {
+  ink: "bg-ink text-paper hover:bg-shade",
+  paper: "bg-paper text-ink hover:bg-white",
+  froth: "bg-froth text-ink hover:bg-froth-soft",
+  ghost: "text-ink ring-1 ring-inset ring-ink/20 hover:ring-ink/50",
+  "ghost-light": "text-paper ring-1 ring-inset ring-paper/40 hover:ring-paper/80 hover:bg-paper/10",
+};
+
+interface ButtonProps {
   href: string;
   label: string;
-  tone?: "orange" | "brown" | "sand";
+  tone?: Tone;
+  size?: "md" | "lg";
   className?: string;
 }
 
-/**
- * The template's primary button: an orange pill with a thin brown bar parked at
- * the bottom that grows to fill the button on hover, flipping the label to cream.
- */
-export function PillButton({ href, label, tone = "orange", className }: PillButtonProps) {
-  const base = {
-    orange: "bg-orange text-brown",
-    brown: "bg-brown-soft text-cream",
-    sand: "bg-sand text-brown",
-  }[tone];
+/** Pill link. External URLs open in a new tab. */
+export function Button({ href, label, tone = "ink", size = "md", className }: ButtonProps) {
+  const external = /^https?:/.test(href);
+  const classes = clsx(
+    "inline-flex items-center justify-center rounded-full font-medium tracking-[-0.01em] whitespace-nowrap",
+    "transition-[background-color,box-shadow,color,transform] duration-200 active:scale-[0.98]",
+    size === "md" ? "h-11 px-5 text-[0.9375rem]" : "h-13 px-7 text-base",
+    tones[tone],
+    className,
+  );
 
-  const fill = tone === "orange" ? "bg-brown" : "bg-orange";
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noreferrer" className={classes}>
+        {label}
+      </a>
+    );
+  }
 
   return (
-    <Link
-      href={href}
-      className={clsx(
-        "group relative isolate inline-flex items-center justify-center overflow-hidden rounded-full px-9 py-[18px]",
-        "t-title text-[20px] leading-[24px] tracking-[-0.5px] uppercase transition-colors duration-300",
-        base,
-        tone === "orange" && "hover:text-cream",
-        className,
-      )}
-    >
-      <span
-        aria-hidden
-        className={clsx(
-          "absolute inset-x-0 bottom-0 -z-10 h-0 rounded-full transition-[height] duration-300 ease-out",
-          "group-hover:h-full",
-          fill,
-        )}
-      />
+    <Link href={href} className={classes}>
       {label}
     </Link>
   );
 }
 
-/** Inline text link with a trailing arrow, used on menu cards. */
-export function ArrowLink({
+/** Text link with an underline that draws in on hover. */
+export function TextLink({
   href,
   label,
   className,
@@ -61,26 +59,15 @@ export function ArrowLink({
     <Link
       href={href}
       className={clsx(
-        "group/arrow t-title inline-flex items-center gap-2 text-[20px] leading-[24px] tracking-[-0.5px] text-orange uppercase",
+        "group inline-flex items-center gap-1.5 font-medium",
         className,
       )}
     >
-      {label}
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 16 16"
-        fill="none"
-        aria-hidden
-        className="transition-transform duration-300 group-hover/arrow:translate-x-1"
-      >
-        <path
-          d="M3 8h10M9 4l4 4-4 4"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+      <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:100%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:0%_1px] group-hover:bg-right-bottom">
+        {label}
+      </span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
+        <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </Link>
   );

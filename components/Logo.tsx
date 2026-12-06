@@ -14,70 +14,28 @@ export function TreeIcon({
 }: LogoProps) {
   return (
     <svg
-      viewBox="0 0 160 180"
+      viewBox="0.00 0.00 350.72 348.98"
       width={size}
-      height={size * 1.125}
+      height={size}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       {...props}
     >
-      <g fill={color}>
-        {/* Roots and Trunk */}
-        <path d="M74 122 C74 135 71 145 61 153 C70 150 74 145 76 138 C76 130 73 118 69 110 C62 101 48 99 43 95 C37 90 39 82 48 83 C60 83 70 92 73 103 C76 109 77 116 78 122 C79 114 81 106 84 98 C88 84 99 75 108 70 C107 77 103 86 96 92 C89 98 84 106 83 117 C83 126 85 137 85 144 C86 151 90 156 99 161 C88 158 82 152 82 147 C82 136 84 128 84 122 Z" />
-        {/* Left 'S' Branch Flowing Up */}
-        <path d="M43 94 C34 94 37 84 46 83 C55 82 66 89 71 98 C72 101 73 104 74 107 C72 101 69 94 62 89 C55 84 46 83 43 94 Z" />
-        {/* Center Vertical Branch */}
-        <path d="M78 108 C78 90 77 75 82 64 C84 74 83 91 82 108 Z" />
-        {/* Top-Left Leaf */}
-        <path d="M41 55 C41 55 49 53 58 60 C66 67 65 74 62 74 C58 74 48 68 44 62 C41 59 41 55 41 55 Z" />
-        {/* Bottom-Left Leaf */}
-        <path d="M40 92 C40 92 48 91 58 97 C67 103 66 110 63 110 C59 110 48 104 43 98 C40 95 40 92 40 92 Z" />
-        {/* Center-Top Leaf */}
-        <path d="M80 34 C80 34 89 39 91 53 C93 64 85 71 81 70 C78 69 73 59 74 48 C75 39 80 34 80 34 Z" />
-        {/* Top-Right Leaf */}
-        <path d="M101 56 C101 56 109 64 107 77 C105 87 97 91 93 88 C90 85 91 74 96 66 C100 59 101 56 101 56 Z" />
-        {/* Bottom-Right Leaf */}
-        <path d="M102 96 C102 96 111 103 109 116 C107 125 99 128 95 125 C92 122 93 112 98 105 C101 99 102 96 102 96 Z" />
+      {/* The tree from the favicon (tree-mark-white.png), traced to a single path. */}
+      <g transform="translate(-14.158,363) scale(0.1,-0.1)" fill={color}>
+        <path d="M1336 3578 c-11 -93 -6 -330 8 -418 43 -263 187 -464 393 -547 75 -31 218 -65 255 -61 32 3 33 4 30 43 -8 81 -44 194 -99 305 -72 145 -188 270 -316 340 -70 38 -78 45 -75 69 5 39 38 38 116 -4 198 -109 351 -298 426 -527 24 -76 30 -107 72 -378 14 -91 37 -214 51 -275 61 -262 61 -278 -12 -380 -85 -120 -136 -126 -168 -20 -70 232 -105 331 -142 405 -131 260 -331 400 -652 455 -338 57 -547 182 -707 419 -103 153 -133 251 -76 251 21 0 32 -14 76 -97 120 -228 301 -378 534 -444 73 -20 74 -19 71 53 -10 343 -189 589 -492 677 -160 46 -436 62 -460 26 -15 -22 -4 -298 16 -398 36 -183 106 -323 212 -423 151 -142 312 -193 658 -209 247 -12 347 -40 457 -128 95 -75 208 -264 208 -346 -1 -112 -139 -275 -304 -358 -350 -177 -727 -68 -966 278 -78 113 -97 161 -73 186 26 26 49 15 75 -36 84 -168 262 -328 436 -394 58 -22 83 -26 194 -26 162 -1 160 -3 131 110 -94 363 -334 540 -787 583 -132 13 -275 4 -283 -16 -3 -8 0 -88 6 -178 31 -445 193 -700 497 -780 348 -92 735 12 1044 280 70 61 97 67 116 25 44 -95 66 -679 31 -809 -52 -191 -178 -304 -432 -386 -120 -39 -185 -95 -185 -159 0 -20 -3 -19 106 -1 170 29 311 78 445 152 102 57 113 57 104 -5 -10 -68 -44 -138 -105 -210 -59 -71 -57 -82 15 -82 116 0 216 90 295 265 16 36 32 65 36 65 4 0 40 -20 80 -45 86 -54 273 -118 406 -140 51 -8 94 -12 97 -10 11 11 -40 94 -71 118 -18 13 -64 36 -102 51 -259 102 -361 277 -373 641 -7 219 10 239 197 237 58 -1 148 -6 200 -12 657 -69 1038 198 1090 763 7 67 10 147 8 177 l-3 55 -125 3 c-368 10 -660 -115 -793 -339 -50 -85 -98 -235 -104 -331 l-6 -76 44 5 c240 30 478 197 604 425 36 65 44 73 70 73 139 0 -166 -391 -392 -504 -140 -70 -218 -85 -423 -85 -278 0 -279 1 -129 250 116 195 233 426 271 534 14 41 49 147 78 235 104 319 226 489 440 615 106 63 160 71 160 24 0 -18 -15 -32 -71 -64 -199 -117 -341 -298 -413 -528 -38 -121 -41 -115 57 -107 188 15 308 67 426 183 157 157 223 355 225 672 l1 155 -100 -2 c-170 -2 -383 -51 -512 -116 -248 -126 -381 -379 -383 -727 0 -152 -39 -299 -109 -417 -61 -102 -95 -80 -137 90 -26 105 -28 130 -35 412 -5 258 -9 311 -27 376 -54 200 -176 347 -363 438 -153 74 -376 131 -513 131 -43 0 -43 0 -50 -52z" />
       </g>
     </svg>
   );
 }
 
-export function KomorebiLogo({
-  treeColor = "#1B382B",
-  textColor = "#1B382B",
-  accentColor = "#38A169",
-  className = "",
-}: {
-  treeColor?: string;
-  textColor?: string;
-  accentColor?: string;
-  className?: string;
-}) {
+/** Tree mark plus a set wordmark. Colour follows `currentColor`. */
+export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <div className={`flex items-center gap-3 ${className}`}>
-      <TreeIcon size={34} color={treeColor} />
-      <div className="flex flex-col">
-        <span
-          style={{ color: textColor }}
-          className="font-display text-[22px] font-bold leading-none tracking-[0.04em]"
-        >
-          KOMOREBI
-        </span>
-        <div className="mt-0.5 flex items-center gap-1.5">
-          <span
-            style={{ color: accentColor }}
-            className="font-body text-[8px] font-bold tracking-[0.22em] uppercase"
-          >
-            TEAHOUSE
-          </span>
-          <span style={{ color: textColor }} className="text-[8px] opacity-75 font-medium">
-            木漏れ日
-          </span>
-        </div>
-      </div>
-    </div>
+    <span className={`inline-flex items-center gap-2 ${className}`}>
+      <TreeIcon size={28} className="shrink-0" aria-hidden />
+      <span className="text-[1.3125rem] font-semibold leading-none tracking-[-0.04em]">komorebi</span>
+    </span>
   );
 }
-

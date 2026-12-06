@@ -1,47 +1,50 @@
-/** About page copy for Komorebi Teahouse. Heritage, craftsmanship, team and philosophy. */
+/** About page copy for Komorebi Teahouse. */
 
 export const aboutHero = {
-  eyebrow: "Our Heritage",
-  lines: ["The Sacred Story Behind", "Every Bowl At Komorebi"],
-  body: "Komorebi was born from a timeless philosophy — that tea is not merely refreshment, but an intentional return to stillness. An homage to 800 years of Japanese tea mastery, translated for contemporary mindful living.",
+  label: "About",
+  heading: "A teahouse built around one slow drink",
+  body: "Kenji Takahashi opened the first Komorebi in Kyoto in 2018, in a cedar townhouse with four tatami alcoves. The idea was simple: buy the best first-harvest tencha we could find, grind it ourselves, and whisk every bowl by hand.",
   image: {
-    src: "/assets/img/1ba60ceee53ae8c6.webp",
-    alt: "Traditional Japanese chasen bamboo whisk and ceremonial matcha bowl",
+    src: "/assets/img/site/field-valley.webp",
+    alt: "Terraced tea fields in a misty valley at sunrise",
   },
 };
 
 export const stats = [
-  { value: 12, suffix: "k+", label: "Bowls Whisked Monthly" },
-  { value: 18, suffix: "+", label: "First-Harvest Micro-Lots" },
-  { value: 300, suffix: "+", label: "Years Of Heritage Farms" },
-  { value: 99, suffix: "%", label: "Certified Organic Tencha" },
+  { value: "3", label: "teahouses, in Kyoto, Venice and SoHo" },
+  { value: "18", label: "single-estate harvests poured this year" },
+  { value: "21", label: "days of shade before every harvest" },
+  { value: "40g", label: "ground per hour on each granite mill" },
 ];
 
 export const aboutStory = {
+  heading: "Why we grind our own",
+  paragraphs: [
+    "Matcha starts to lose its colour and sweetness within weeks of grinding. Most cafés buy powder that was milled months ago. We buy whole tencha leaf from family farms around Uji and grind it on granite mills in each teahouse, a little every week.",
+    "It is slower and it costs more. It is also the only way we have found to get a bowl that is bright green, smells like fresh-cut grass and finishes sweet instead of bitter.",
+  ],
   image: {
-    src: "/assets/img/46ee190aec30d5b7.webp",
-    alt: "Misted tea plantations in Uji Kyoto during early morning harvest",
+    src: "/assets/img/site/matcha-powder.webp",
+    alt: "Fine green matcha powder next to a whisked bowl",
   },
-  lines: ["Crafted For Your", "Mindful Tea", "Ritual with us"],
-  body: "At Komorebi, every leaf begins its journey on shaded hillside terraces in Kyoto. Hand-picked during the golden spring flush, slow-steamed, and stone-ground by granite mills, our tea carries the unmistakable sweetness and deep emerald vibrancy of true ceremonial tencha.",
 };
 
 export const team = {
-  lines: ["Meet The Guardians", "Of The Chasen"],
+  heading: "The people behind the counter",
   members: [
     {
       name: "Kenji Takahashi",
-      role: "Founder & Master Tea Sommelier",
+      role: "Founder and tea buyer",
       image: "/assets/img/f65ced77295deefd.webp",
     },
     {
       name: "Aoi Moriyama",
-      role: "Lead Chasen & Ceremony Director",
+      role: "Head of tea service",
       image: "/assets/img/5b90d319a04e5192.webp",
     },
     {
       name: "Ren Tanaka",
-      role: "Sourcing & Roasting Specialist",
+      role: "Sourcing and roasting",
       image: "/assets/img/3183ba89fcf4fa15.webp",
     },
   ],

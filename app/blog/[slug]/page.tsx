@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 
 import { adjacentPosts, getPost, posts } from "@/lib/content/blog";
 import { ClosingCta } from "@/components/ClosingCta";
-import { Reveal } from "@/components/motions/Reveal";
 
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
@@ -29,92 +28,57 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
 
   return (
     <>
-      {/* Article column is 1112px wide in the original, not a narrow measure. */}
-      <article className="grid-lines bg-page pt-[77px] pb-20">
-        <div className="mx-auto max-w-[1112px] px-6 lg:px-0">
-          <Reveal>
-            <h1 className="t-display mx-auto max-w-[1050px] text-center text-[36px] leading-[1.5] tracking-[-1.5px] text-brown sm:text-[52px] lg:text-[70px] lg:leading-[105px] lg:tracking-[-4px]">
-              {post.heroTitle}
-            </h1>
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <div className="mt-10 flex items-center justify-center gap-4">
-              <Image
-                src={post.author.avatar}
-                alt={post.author.name}
-                width={120}
-                height={120}
-                className="h-[50px] w-[50px] rounded-full object-cover"
-              />
-              <div>
-                <p className="t-title text-[26px] leading-[28px] text-brown uppercase">
-                  {post.author.name}
-                </p>
-                <p className="font-body text-[16px] leading-[22px] text-rust">{post.author.role}</p>
-              </div>
+      <article className="pt-32 pb-24 sm:pt-40 lg:pb-36">
+        <header className="shell">
+          <Link href="/blog" className="t-small font-medium text-stone hover:text-ink">
+            Journal
+          </Link>
+          <h1 className="t-h1 mt-4 max-w-[16em] uppercase">{post.heroTitle}</h1>
+          <div className="mt-8 flex items-center gap-3">
+            <Image src={post.author.avatar} alt="" width={96} height={96} className="h-11 w-11 rounded-full object-cover" />
+            <div className="t-small">
+              <p className="font-medium">{post.author.name}</p>
+              <p className="text-stone">
+                {post.category}, {post.date}
+              </p>
             </div>
-          </Reveal>
+          </div>
+        </header>
 
-          <Reveal delay={0.12} scale={0.97}>
-            <div className="mt-12 aspect-[1112/640] overflow-hidden rounded-[32px] lg:rounded-[40px]">
-              <Image
-                src={post.cover}
-                alt={post.title}
-                width={1648}
-                height={1276}
-                priority
-                className="h-full w-full object-cover"
-              />
-            </div>
-          </Reveal>
+        <div className="mt-12 px-3 sm:px-5">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] sm:aspect-[16/7]">
+            <Image src={post.cover} alt={post.title} fill priority sizes="100vw" className="object-cover" />
+          </div>
+        </div>
 
-          <div className="mt-[60px] flex flex-col gap-16">
+        <div className="shell mt-16">
+          <div className="mx-auto flex max-w-[40rem] flex-col gap-12">
             {post.body.map((block, i) =>
               block.type === "section" ? (
-                <Reveal key={`${block.heading}-${i}`}>
-                  <h2 className="t-title text-[32px] leading-[48px] text-brown uppercase lg:text-[40px]">
-                    {block.heading}
-                  </h2>
+                <section key={`${block.heading}-${i}`}>
+                  <h2 className="t-h3">{block.heading}</h2>
                   {block.paragraphs.map((paragraph) => (
-                    <p
-                      key={paragraph.slice(0, 32)}
-                      className="mt-[22px] font-body text-[16px] leading-[22.4px] text-brown"
-                    >
+                    <p key={paragraph.slice(0, 32)} className="mt-5 text-[1.125rem] leading-[1.7] text-ink/85">
                       {paragraph}
                     </p>
                   ))}
-                </Reveal>
+                </section>
               ) : (
-                <Reveal key={`${block.src}-${i}`} scale={0.97}>
-                  <div className="aspect-[1112/506] overflow-hidden rounded-[24px]">
-                    <Image
-                      src={block.src}
-                      alt={block.alt}
-                      width={1648}
-                      height={1100}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                </Reveal>
+                <figure key={`${block.src}-${i}`} className="relative -mx-2 aspect-[16/10] overflow-hidden rounded-[22px] sm:-mx-16">
+                  <Image src={block.src} alt={block.alt} fill sizes="(min-width: 768px) 48rem, 100vw" className="object-cover" />
+                </figure>
               ),
             )}
           </div>
 
-          <nav className="mt-[83px] flex items-start justify-between gap-6">
-            <Link href={`/blog/${previous.slug}`} className="group max-w-[45%]">
-              <h3 className="t-title text-[40px] leading-[48px] text-brown uppercase transition-colors group-hover:text-orange">
-                Previous Blog
-              </h3>
-              <p className="mt-2 font-body text-[16px] leading-[27px] text-rust">
-                {previous.title}
-              </p>
+          <nav aria-label="More from the journal" className="mx-auto mt-20 grid max-w-[56rem] gap-3 sm:grid-cols-2">
+            <Link href={`/blog/${previous.slug}`} className="rounded-[22px] bg-mist p-6 transition-colors hover:bg-[#dcdbd1]">
+              <p className="t-small text-stone">Previous</p>
+              <p className="mt-2 font-semibold tracking-[-0.01em]">{previous.title}</p>
             </Link>
-            <Link href={`/blog/${next.slug}`} className="group max-w-[45%] text-right">
-              <h3 className="t-title text-[40px] leading-[48px] text-brown uppercase transition-colors group-hover:text-orange">
-                Next Blog
-              </h3>
-              <p className="mt-2 font-body text-[16px] leading-[27px] text-rust">{next.title}</p>
+            <Link href={`/blog/${next.slug}`} className="rounded-[22px] bg-mist p-6 text-right transition-colors hover:bg-[#dcdbd1]">
+              <p className="t-small text-stone">Next</p>
+              <p className="mt-2 font-semibold tracking-[-0.01em]">{next.title}</p>
             </Link>
           </nav>
         </div>

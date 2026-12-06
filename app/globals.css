@@ -1,45 +1,45 @@
 @import "tailwindcss";
-@import "./fonts.css";
 
-/* Komorebi Teahouse Design Tokens — Inspired by Mori Matcha Palette */
+/*
+ * Komorebi design tokens. Poster-like: warm paper, near-black type,
+ * and the greens of an iced matcha from the top of the cup to the bottom.
+ */
 @theme {
-  --color-page: #f5fbed;
-  --color-sand: #eafbcf;
-  --color-cream: #f9fdf5;
-  --color-cream-soft: #edf8e4;
-  --color-peach: #e7dfd1;
-  --color-brown: #23410b;
-  --color-brown-soft: #325814;
-  --color-rust: #3e2a1e;
-  --color-orange: #3a6919;
-  --color-yellow: #eec585;
-  --color-forest: #172a08;
+  --color-paper: #f2f1eb;
+  --color-mist: #e6e5dc;
+  --color-ink: #1c1c1a;
+  --color-stone: #62625b;
+  --color-leaf: #4c7a1a;
+  --color-shade: #2b4513;
+  --color-shade-deep: #1d300c;
+  --color-froth: #b9d36a;
+  --color-froth-soft: #dce9b0;
 
-  --font-display: "Funky Bird", "Boldonse", sans-serif;
-  --font-title: "Funky Bird", "Bayon", sans-serif;
-  --font-body: "Manrope", sans-serif;
-  --font-alt: "Inter Tight", sans-serif;
+  --font-sans: var(--font-grotesk), "Helvetica Neue", Arial, sans-serif;
+  --font-kanji: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif;
 
-  --radius-card: 24px;
-  --radius-panel: 32px;
-  --radius-block: 60px;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   html,
   body {
     margin: 0;
-    padding: 0;
-    background-color: var(--color-page);
-    color: var(--color-brown);
-    font-family: var(--font-body);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
 
   ::selection {
-    background: var(--color-orange);
-    color: #ffffff;
+    background: var(--color-froth);
+    color: var(--color-ink);
   }
 
   h1,
@@ -47,60 +47,147 @@
   h3,
   h4 {
     margin: 0;
-    font-weight: 400;
+    font-weight: 600;
+    text-wrap: balance;
   }
 
   p {
     margin: 0;
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-froth);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 }
 
 @layer components {
-  /* Display type — Boldonse, tight tracking, always uppercase in this template. */
-  /* Display type — Funky Bird, expressive organic curves */
-  .t-display {
-    font-family: var(--font-display);
-    font-weight: 400;
+  /* Type scale: a perfect fourth from 16px, display sizes fluid. */
+  /* The wordmark: Archivo at full width, set like a poster. */
+  .t-mark {
+    font-stretch: 125%;
+    font-weight: 600;
+    font-size: clamp(2.75rem, 13.2vw, 14rem);
+    line-height: 0.85;
+    letter-spacing: -0.03em;
     text-transform: uppercase;
-    letter-spacing: -0.01em;
-    line-height: 1.35;
   }
 
-  /* Card and label type — Funky Bird / Bayon */
-  .t-title {
-    font-family: var(--font-title);
-    font-weight: 400;
-    letter-spacing: -0.5px;
+  .t-h1 {
+    font-stretch: 125%;
+    font-size: clamp(1.75rem, 1rem + 2.4vw, 3.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+  }
+
+  .t-h2 {
+    font-stretch: 125%;
+    font-size: clamp(1.625rem, 1.15rem + 1.6vw, 2.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+  }
+
+  .t-h3 {
+    font-stretch: 112%;
+    font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
     line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 600;
   }
 
-  /* Small uppercase eyebrows and nav items. */
-  .t-eyebrow {
-    font-family: var(--font-body);
-    font-weight: 700;
+  /* Small poster labels, as on a tin: uppercase, tight, medium weight. */
+  .t-label {
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: 0.01em;
     text-transform: uppercase;
-    font-size: 16px;
-    line-height: 24px;
+  }
+
+  .t-lede {
+    font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+
+  .t-body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .t-small {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .shell {
+      padding-inline: 3rem;
+    }
   }
 }
 
 /*
- * The faint vertical rules behind every section. The export ships them inside
- * one page-tall background SVG: 1.5px strokes at 10% opacity, 260px apart,
- * with the middle rule landing on the page centre (x = 719.25 of 1440).
- * Anchoring the repeat at 50% reproduces those exact positions at any width.
+ * Komorebi: soft leaf shadows drifting across the paper, as if the page
+ * sat under a tree. The one ambient motion on the site.
  */
-.grid-lines {
-  background-image: repeating-linear-gradient(
-    to right,
-    rgba(35, 65, 11, 0.07) 0 1.5px,
-    transparent 1.5px 260px
-  );
-  background-position-x: calc(50% - 0.75px);
+@keyframes sway-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) rotate(4deg) scale(1.06);
+  }
 }
 
-/* Marquee for the footer ticker band — two identical runs, shifted by half. */
-@keyframes beanro-ticker {
+@keyframes sway-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-4%, 3%, 0) rotate(-5deg);
+  }
+}
+
+.leaf-shadow {
+  position: absolute;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: blur(14px);
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  will-change: transform;
+}
+
+.sway-a {
+  animation: sway-a 11s ease-in-out infinite;
+}
+
+.sway-b {
+  animation: sway-b 15s ease-in-out infinite;
+}
+
+@keyframes marquee {
   from {
     transform: translateX(0);
   }

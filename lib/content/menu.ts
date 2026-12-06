@@ -1,128 +1,66 @@
-/** Drink catalogue for Komorebi Teahouse. Authentic ceremonial matchas, cold-drip teas, and roasted hojicha. */
+/** Drink catalogue for Komorebi Teahouse. */
 
 export interface Drink {
   name: string;
   price: string;
-  rating: string;
-  image: string;
-  alt: string;
+  note: string;
 }
 
 export interface MenuCategory {
   id: string;
   label: string;
-  heading: string;
   blurb: string;
+  image: { src: string; alt: string };
   items: Drink[];
 }
 
 export const menu: MenuCategory[] = [
   {
-    id: "ceremonial-matcha",
-    label: "Ceremonial Matcha",
-    heading: "Single-Estate Ceremonial Matcha",
-    blurb: "Hand-whisked first-harvest tencha from the misted hills of Uji, Kyoto.",
+    id: "matcha",
+    label: "Ceremonial matcha",
+    blurb: "First-harvest Uji tencha, sifted and whisked by hand to order.",
+    image: {
+      src: "/assets/img/site/menu-matcha-wagashi.webp",
+      alt: "Bowl of whisked matcha on a lacquer tray beside a sakura mochi",
+    },
     items: [
-      {
-        name: "Uji Horizon Koicha",
-        price: "$8.50",
-        rating: "4.9",
-        image: "/assets/img/matcha/koicha-bowl.jpg",
-        alt: "Uji Horizon Koicha thick ceremonial matcha",
-      },
-      {
-        name: "Gion Cloud Usucha",
-        price: "$7.50",
-        rating: "4.8",
-        image: "/assets/img/matcha/usucha-bowl.jpg",
-        alt: "Gion Cloud Usucha whipped ceremonial matcha",
-      },
-      {
-        name: "Yuzu Mist Matcha",
-        price: "$7.00",
-        rating: "4.8",
-        image: "/assets/img/matcha/matcha-latte.jpg",
-        alt: "Yuzu Mist sparkling chilled matcha",
-      },
-      {
-        name: "Oat Silk Ceremonial Latte",
-        price: "$7.25",
-        rating: "4.9",
-        image: "/assets/img/matcha/hero-iced-matcha.jpg",
-        alt: "Oat Silk ceremonial matcha latte",
-      },
-      {
-        name: "Kinako Matcha Float",
-        price: "$8.00",
-        rating: "4.8",
-        image: "/assets/img/matcha/matcha-latte.jpg",
-        alt: "Kinako Matcha float with toasted soybean cream",
-      },
-      {
-        name: "Kyoto Morning Usucha",
-        price: "$7.50",
-        rating: "4.7",
-        image: "/assets/img/matcha/tea-ceremony.jpg",
-        alt: "Kyoto Morning traditional usucha bowl",
-      },
+      { name: "Uji koicha", price: "$8.50", note: "Thick tea. Twice the matcha, half the water, kneaded rather than whisked." },
+      { name: "Gion usucha", price: "$7.50", note: "Thin tea whisked to a light froth. Grassy, a little floral." },
+      { name: "Oat ceremonial latte", price: "$7.25", note: "Usucha poured over house oat milk, hot or iced." },
+      { name: "Yuzu sparkling matcha", price: "$7.00", note: "Cold-whisked matcha over yuzu tonic and ice." },
+      { name: "Kinako matcha float", price: "$8.00", note: "Iced usucha with roasted soybean cream on top." },
     ],
   },
   {
     id: "cold-drip",
-    label: "Cold-Drip Teas",
-    heading: "Cold-Drip & Rare Infusions",
-    blurb: "Eight-hour slow glass tower extractions capturing pristine, unheated aromatics.",
+    label: "Cold-drip tea",
+    blurb: "Steeped drop by drop for eight hours in glass towers, never heated.",
+    image: {
+      src: "/assets/img/site/menu-gyokuro-glass.webp",
+      alt: "Pale green gyokuro served chilled in a stemmed glass with two wagashi",
+    },
     items: [
-      {
-        name: "Gyokuro Dewdrop",
-        price: "$9.00",
-        rating: "5.0",
-        image: "/assets/img/matcha/cold-drip-tea.jpg",
-        alt: "Gyokuro Dewdrop eight-hour cold-dripped tea",
-      },
-      {
-        name: "Sencha Emerald Drip",
-        price: "$6.50",
-        rating: "4.7",
-        image: "/assets/img/matcha/cold-drip-tea.jpg",
-        alt: "Sencha Emerald Drip chilled green tea",
-      },
-      {
-        name: "Genmaicha Glacier",
-        price: "$6.25",
-        rating: "4.8",
-        image: "/assets/img/matcha/cold-drip-tea.jpg",
-        alt: "Genmaicha Glacier roasted brown rice green tea",
-      },
+      { name: "Gyokuro dewdrop", price: "$9.00", note: "Shade-grown gyokuro. Brothy, sweet, almost savoury." },
+      { name: "Sencha emerald", price: "$6.50", note: "Bright first-flush sencha with a clean, dry finish." },
+      { name: "Genmaicha glacier", price: "$6.25", note: "Green tea with toasted rice. Tastes like popcorn and hay." },
     ],
   },
   {
-    id: "roasted-hojicha",
-    label: "Roasted Hojicha",
-    heading: "Roasted Hojicha & Herbal Tonics",
-    blurb: "Charcoal-roasted bancha leaves providing warm, smoky amber depth with naturally low caffeine.",
+    id: "hojicha",
+    label: "Roasted hojicha",
+    blurb: "Bancha leaves roasted over charcoal. Warm, nutty and low in caffeine.",
+    image: {
+      src: "/assets/img/site/menu-hojicha-latte.webp",
+      alt: "Iced hojicha latte layered over milk on a cork coaster",
+    },
     items: [
-      {
-        name: "Toasted Hojicha Cream Cloud",
-        price: "$7.25",
-        rating: "4.9",
-        image: "/assets/img/matcha/roasted-hojicha.jpg",
-        alt: "Toasted Hojicha Cream Cloud with sea-salt foam",
-      },
-      {
-        name: "Kurogoma Sesame Roast",
-        price: "$7.50",
-        rating: "4.8",
-        image: "/assets/img/matcha/roasted-hojicha.jpg",
-        alt: "Kurogoma Sesame Roast hojicha latte",
-      },
+      { name: "Hojicha cream cloud", price: "$7.25", note: "Roasted tea latte under sea-salt cream." },
+      { name: "Kurogoma hojicha", price: "$7.50", note: "Hojicha latte with black sesame paste." },
     ],
   },
 ];
 
 export const menuHero = {
-  eyebrow: "Our Offerings",
-  lines: ["Explore The Taste", "Of Komorebi"],
+  heading: "The menu",
+  body: "Everything is whisked or poured to order. Ask at the counter which harvest we are pouring this week.",
 };
-
-export const buyLabel = "Order This Bowl";

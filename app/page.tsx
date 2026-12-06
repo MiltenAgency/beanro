@@ -1,44 +1,52 @@
-import { brewsSection } from "@/lib/content/home";
+import { menuPreview, visit } from "@/lib/content/home";
 import { Hero } from "@/components/home/Hero";
-import { Statement } from "@/components/home/Statement";
-import { StandardSection } from "@/components/home/StandardSection";
-import { StirBlock } from "@/components/home/StirBlock";
-import { AboutTeaser } from "@/components/home/AboutTeaser";
-import { SectionHeading } from "@/components/SectionHeading";
+import { Intro } from "@/components/home/Intro";
+import { Process } from "@/components/home/Process";
 import { MenuTabs } from "@/components/MenuTabs";
-import { FeatureCards } from "@/components/FeatureCards";
+import { Locations } from "@/components/Locations";
 import { Testimonials } from "@/components/Testimonials";
 import { Faq } from "@/components/Faq";
 import { ClosingCta } from "@/components/ClosingCta";
+import { TextLink } from "@/components/Buttons";
+
+function SectionHead({ id, heading, body, link }: { id: string; heading: string; body: string; link: { label: string; href: string } }) {
+  return (
+    <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <h2 id={id} className="t-h1 uppercase">
+          {heading}
+        </h2>
+        <p className="t-lede mt-5 max-w-2xl text-stone">{body}</p>
+      </div>
+      <TextLink href={link.href} label={link.label} className="shrink-0" />
+    </div>
+  );
+}
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <Statement />
+      <Intro />
+      <Process />
 
-      <section className="grid-lines bg-page pb-20 lg:pb-28">
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-[60px]">
-          <div className="rounded-[32px] bg-cream px-6 py-16 lg:px-[60px] lg:py-20">
-            <SectionHeading lines={brewsSection.lines} blurb={brewsSection.blurb} />
-            <div className="mt-20">
-              <MenuTabs />
-            </div>
+      <section aria-labelledby="menu-title" className="py-20 lg:py-28">
+        <div className="shell">
+          <SectionHead id="menu-title" heading={menuPreview.heading} body={menuPreview.body} link={menuPreview.cta} />
+          <div className="mt-12 lg:mt-16">
+            <MenuTabs />
           </div>
         </div>
       </section>
 
-      <StandardSection />
-      <StirBlock />
-
-      <section className="grid-lines bg-page py-20 lg:py-28">
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-[60px]">
-          <FeatureCards />
+      <section aria-labelledby="visit-title" className="shell py-20 lg:py-28">
+        <SectionHead id="visit-title" heading={visit.heading} body={visit.body} link={visit.cta} />
+        <div className="mt-12 lg:mt-16">
+          <Locations />
         </div>
       </section>
 
       <Testimonials />
-      <AboutTeaser />
       <Faq />
       <ClosingCta />
     </>

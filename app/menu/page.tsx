@@ -2,37 +2,37 @@ import type { Metadata } from "next";
 
 import { menu, menuHero } from "@/lib/content/menu";
 import { PageHero } from "@/components/PageHero";
-import { SectionHeading } from "@/components/SectionHeading";
-import { DrinkCard } from "@/components/DrinkCard";
+import { MenuCategoryBlock } from "@/components/MenuList";
 import { ClosingCta } from "@/components/ClosingCta";
-import { Reveal } from "@/components/motions/Reveal";
 
 export const metadata: Metadata = {
-  title: "Offerings",
-  description: "Ceremonial matchas, cold-drip infusions and roasted hojicha from Komorebi Teahouse.",
+  title: "Menu",
+  description: "Ceremonial matcha, cold-drip tea and roasted hojicha at Komorebi Teahouse.",
 };
 
 export default function MenuPage() {
   return (
     <>
-      <PageHero eyebrow={menuHero.eyebrow} lines={menuHero.lines} />
+      <PageHero heading={menuHero.heading} body={menuHero.body} />
 
-      <div className="grid-lines bg-page pb-20 lg:pb-28">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-20 px-6 lg:px-[60px]">
-          {menu.map((category) => (
-            <section key={category.id} className="rounded-[32px] bg-cream px-6 py-16 lg:px-[60px] lg:py-20">
-              <SectionHeading lines={[category.heading]} blurb={category.blurb} />
-
-              <ul className="mt-20 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {category.items.map((drink, i) => (
-                  <Reveal key={drink.name} as="li" delay={i * 0.06} distance={100}>
-                    <DrinkCard drink={drink} />
-                  </Reveal>
-                ))}
-              </ul>
-            </section>
+      <nav aria-label="Menu sections" className="shell">
+        <ul className="flex flex-wrap gap-2">
+          {menu.map((c) => (
+            <li key={c.id}>
+              <a href={`#${c.id}`} className="inline-flex h-10 items-center rounded-full bg-mist px-4 text-[0.9375rem] font-medium hover:bg-[#dcdbd1]">
+                {c.label}
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
+      </nav>
+
+      <div className="shell flex flex-col gap-24 py-16 lg:gap-32 lg:py-24">
+        {menu.map((category, i) => (
+          <section key={category.id} id={category.id} className="scroll-mt-28">
+            <MenuCategoryBlock category={category} headingLevel="h2" reverse={i % 2 === 1} />
+          </section>
+        ))}
       </div>
 
       <ClosingCta />

@@ -12,7 +12,7 @@ export function BackToTop({ label }: { label: string }) {
             : "smooth",
         })
       }
-      className="text-left transition-colors hover:text-orange"
+      className="text-left transition-colors hover:text-paper"
     >
       {label}
     </button>

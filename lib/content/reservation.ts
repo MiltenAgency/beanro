@@ -1,27 +1,33 @@
 /** Reservation page and its booking form. */
 
 export const reservationHero = {
-  eyebrow: "Tea Ceremony & Seating",
-  lines: ["Reserve Your", "Tranquil Moment"],
+  label: "Reserve",
+  heading: "Book a table",
+  body: "Tatami tables seat up to four for 75 minutes. For a group tasting, choose a teahouse and tell us in the notes.",
+  notes: [
+    { title: "Walk-ins welcome", body: "Counter seats are never booked. Reservations are only for tatami tables." },
+    { title: "Running late?", body: "We hold tables for 15 minutes. Call the teahouse and we will do what we can." },
+    { title: "Changing plans", body: "Reply to your confirmation email to move or cancel. No fee." },
+  ],
 };
 
 export const bookingForm = {
-  heading: "Reserve A Tatami Table",
-  submitLabel: "Confirm Reservation",
+  heading: "Your details",
+  submitLabel: "Request booking",
   fields: {
-    name: "Full Name",
-    email: "Email Address",
-    phone: "Phone Number",
-    location: "Sanctuary Location *",
-    locationPlaceholder: "Select Sanctuary",
+    name: "Full name",
+    email: "Email",
+    phone: "Phone (optional)",
+    location: "Teahouse",
+    locationPlaceholder: "Choose a teahouse",
     date: "Date",
-    time: "Preferred Time",
-    message: "Special Requests (Tea Ceremony Flight, Wagashi Pairing)",
+    time: "Time",
+    guests: "Guests",
+    message: "Notes (optional)",
+    messagePlaceholder: "Tasting for a group, allergies, a birthday...",
   },
-  locations: [
-    "Kyoto Sanctuary (Higashiyama)",
-    "Venice Pavilion (Los Angeles)",
-    "SoHo Tea Cellar (New York)",
-  ],
-  successMessage: "Arigato — we have reserved your tea seating and will confirm by email shortly.",
+  locations: ["Kyoto, Higashiyama", "Los Angeles, Venice", "New York, SoHo"],
+  guests: ["1", "2", "3", "4"],
+  successHeading: "Booking requested",
+  successMessage: "We will confirm your table by email within a few hours.",
 };

@@ -1,95 +1,43 @@
-"use client";
-
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
 
 import { closingCta } from "@/lib/content/site";
-import { spring, viewportOnce, HIDDEN_OPACITY } from "@/lib/motion";
-import { PillButton } from "@/components/Buttons";
-import { Reveal } from "@/components/motions/Reveal";
+import { Button } from "@/components/Buttons";
 
-/**
- * Closing call to action: two rotated highlight slabs behind the headline, with
- * a drink drifting in from each side. The original parks those drinks at
- * translate(±40px, 200px) rotate(∓11deg) before settling.
- */
+/** Matcha-green card with an invitation and a bowl of whisked matcha. */
 export function ClosingCta() {
-  const reduced = useReducedMotion();
-
-  const drink = (side: "left" | "right") => ({
-    initial: reduced
-      ? false
-      : {
-          opacity: HIDDEN_OPACITY,
-          x: side === "left" ? -40 : 40,
-          y: 200,
-          rotate: side === "left" ? 11 : -11,
-        },
-    whileInView: { opacity: 1, x: 0, y: 0, rotate: 0 },
-  });
-
   return (
-    <section className="grid-lines relative overflow-hidden bg-page py-20 lg:py-28">
-      <div className="mx-auto max-w-[1440px] px-6 lg:px-[60px]">
-        {/* Geometry from the original at 1440: drinks at x117/x1060 on the
-            section's top edge, headline slabs starting 114px below. */}
-        <div className="relative flex flex-col items-center pt-16 text-center lg:pt-[114px]">
-          <motion.div
-            {...drink("left")}
-            viewport={viewportOnce}
-            transition={spring}
-            className="pointer-events-none absolute top-[9px] left-[57px] hidden w-[240px] overflow-hidden rounded-[28px] shadow-xl ring-1 ring-brown/10 lg:block"
-          >
-            <Image
-              src={closingCta.leftImage.src}
-              alt={closingCta.leftImage.alt}
-              width={460}
-              height={720}
-              className="h-auto w-full object-cover"
-            />
-          </motion.div>
-
-          <motion.div
-            {...drink("right")}
-            viewport={viewportOnce}
-            transition={spring}
-            className="pointer-events-none absolute top-[12px] right-[72px] hidden w-[240px] overflow-hidden rounded-[28px] shadow-xl ring-1 ring-brown/10 lg:block"
-          >
-            <Image
-              src={closingCta.rightImage.src}
-              alt={closingCta.rightImage.alt}
-              width={460}
-              height={720}
-              className="h-auto w-full object-cover"
-            />
-          </motion.div>
-
-          <Reveal className="flex flex-col items-center">
-            {/* Two slabs, each rotated ~1° in opposite directions and overlapping
-                by roughly 13px — measured off the original. */}
-            <h2 className="t-display flex flex-col items-center text-[36px] leading-[1.5] tracking-[-1px] text-cream sm:text-[48px] lg:text-[64px] lg:leading-[96px] lg:tracking-[-3px]">
-              <span className="-rotate-[1deg] rounded-2xl bg-brown px-8 py-[8px]">
-                {closingCta.lines[0]}
-              </span>
-              <span className="-mt-[13px] rotate-[1deg] rounded-2xl bg-rust px-8 py-[8px]">
-                {closingCta.lines[1]}
-              </span>
+    <section className="px-3 pb-3 sm:px-5 sm:pb-5">
+      <div className="relative isolate overflow-hidden rounded-[28px] bg-leaf text-paper">
+        <span
+          aria-hidden
+          className="leaf-shadow sway-b -top-[10%] -left-[6%] h-[80%] w-[55%] opacity-[0.22]"
+          style={{ backgroundImage: "url(/assets/img/site/leaf-shadow.svg)" }}
+        />
+        <div className="shell relative grid items-center gap-10 py-16 lg:py-24 xl:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] xl:gap-12">
+          <div>
+            <h2 className="t-h2 uppercase">
+              {closingCta.heading.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
             </h2>
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <p className="mt-[90px] max-w-[500px] font-body text-[18px] leading-[27px] text-rust">
-              {closingCta.body}
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.16}>
-            <PillButton
-              href={closingCta.cta.href}
-              label={closingCta.cta.label}
-              className="mt-10"
+            <p className="t-lede mt-6 max-w-[32rem] text-paper/80">{closingCta.body}</p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button href={closingCta.cta.href} label={closingCta.cta.label} tone="paper" size="lg" />
+              <Button href={closingCta.secondary.href} label={closingCta.secondary.label} tone="ghost-light" size="lg" />
+            </div>
+          </div>
+          <div className="relative mx-auto w-full max-w-[min(72vw,400px)]">
+            <Image
+              src={closingCta.image.src}
+              alt={closingCta.image.alt}
+              width={closingCta.image.width}
+              height={closingCta.image.height}
+              sizes="(min-width: 1280px) 400px, 72vw"
+              className="h-auto w-full drop-shadow-[0_30px_40px_rgba(0,0,0,0.3)]"
             />
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

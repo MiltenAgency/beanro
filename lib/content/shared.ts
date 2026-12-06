@@ -1,62 +1,54 @@
 /** Blocks repeated across several pages: testimonials and the FAQ. */
 
 export const testimonialsSection = {
-  lines: ["Cherished In Every", "Mindful Sip"],
-  blurb: "Reflections from tea lovers and mindful regulars who find their daily pause at Komorebi.",
+  heading: "What regulars say",
   items: [
     {
-      quote:
-        "“Komorebi completely transformed my morning ritual. The density of the emerald froth, the velvet texture, and the grounding umami of their Uji Koicha make every visit feel like a meditative retreat.”",
-      author: "— Elena Rostova, Kyoto Resident",
+      quote: "The koicha is thick enough to coat the spoon and somehow not bitter at all. I come in twice a week now and order the same thing every time.",
+      name: "Elena Rostova",
+      detail: "Kyoto",
     },
     {
-      quote:
-        "“Finding authentic first-harvest gyokuro and single-origin whisked matcha in Los Angeles felt impossible until Komorebi opened in Venice. The quiet tatami atmosphere is unparalleled.”",
-      author: "— Marcus Vance, Architect",
+      quote: "I'd given up on finding real first-harvest matcha in LA. Venice is the one place I take people who think matcha tastes like grass.",
+      name: "Marcus Vance",
+      detail: "Venice",
     },
     {
-      quote:
-        "“Every sip is an exquisite study in balance. The subtle vegetal sweetness, the handcrafted Takayama chasen whisking, and the warmth of the chawan bowls bring profound stillness to a hectic city.”",
-      author: "— Hanae Shimizu, Tea Sommelier",
+      quote: "You can watch them sift and whisk every bowl. It takes a minute longer and it's the best minute of my morning.",
+      name: "Hanae Shimizu",
+      detail: "SoHo",
     },
   ],
-  prevIcon: "/assets/img/de9d52a631a7d47c.svg",
-  nextIcon: "/assets/img/0db50e6c503dba05.svg",
 };
 
 export const faqSection = {
-  lines: ["Frequently", "Asked Questions"],
-  blurb: "Everything you need to know about our ceremonial teas, ceremony seatings, and sourcing.",
+  heading: "Questions",
+  body: "Anything else, ask at the counter or write to hello@komorebitea.com.",
   items: [
     {
-      question: "What makes Komorebi ceremonial matcha different?",
+      question: "What makes your matcha ceremonial grade?",
       answer:
-        "We source exclusively first-harvest spring tencha from single-estate family farms in Uji, Kyoto. Leaves are shaded under natural reed mats for 21 days to develop intense theanine and sweetness, then stone-ground to order in micro-batches.",
-      verbatim: true,
+        "It is made only from the first spring harvest, shaded for 21 days, with stems and veins removed before grinding. We buy single-estate lots from family farms around Uji and grind in small batches every week.",
     },
     {
-      question: "Do you offer plant-based milk and seasonal pairings?",
+      question: "What is the difference between usucha and koicha?",
       answer:
-        "Yes. We serve house-made organic oat milk and artisanal almond milk alongside traditional water-whisked usucha and koicha. We also feature seasonal wagashi sweets made fresh daily.",
-      verbatim: false,
+        "Usucha is thin tea: about 2g of matcha whisked quickly with 70ml of water into a light froth. Koicha is thick tea: twice the matcha and half the water, kneaded slowly into something closer to a glaze.",
     },
     {
-      question: "Can I reserve a private tea ceremony flight?",
+      question: "Do you have plant-based milk?",
       answer:
-        "Absolutely. Our Kyoto, Venice, and SoHo sanctuaries host 45-minute guided tastings comparing three distinct terroirs of ceremonial tencha alongside masterclass whisking instruction.",
-      verbatim: false,
+        "Yes. We make oat milk in house every morning and also stock almond milk. Any latte can be made with either at no extra cost.",
     },
     {
-      question: "Can I purchase fresh matcha tins for home whisking?",
+      question: "Can I book a tasting for a group?",
       answer:
-        "Yes. All of our single-estate tencha lots, Takayama bamboo chasens, handcrafted ceramic chawans, and fine mesh sifting tins are available in our sanctuary retail pantries and online.",
-      verbatim: false,
+        "Yes. Each teahouse runs a 45-minute tasting of three harvests side by side, with a short whisking lesson. Book it on the reservation page and mention it in the notes.",
     },
     {
-      question: "What is the difference between Usucha and Koicha?",
+      question: "Can I buy matcha to make at home?",
       answer:
-        "Usucha is thin matcha whisked vigorously to produce a delicate, light jade foam with floral notes. Koicha is twice the tencha whisked with half the water into a rich, velvety emerald suspension with profound umami and chocolate sweetness.",
-      verbatim: false,
+        "Every teahouse sells 30g tins of our current harvests, along with chasen whisks, sifters and bowls. Ask at the counter and we will show you how to whisk before you go.",
     },
   ],
 };
